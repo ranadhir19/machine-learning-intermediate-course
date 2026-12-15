@@ -1,0 +1,59 @@
+Table: 12 docking rows, 3 districts
+ row  district  outcome  fold
+   1 Riverside        1     1
+   2 Riverside        1     2
+   3 Riverside        0     3
+   4 Riverside        1     1
+   5 Riverside        0     2
+   6   Midtown        0     3
+   7   Midtown        0     1
+   8   Midtown        1     2
+   9   Midtown        0     3
+  10 Hillcrest        1     1
+  11 Hillcrest        1     2
+  12 Hillcrest        0     3
+
+Overall outcome rate: 6 of 12 = 0.5000
+
+Naive whole-data target encoding (mean outcome per district):
+  Hillcrest: 2 of 3 = 0.6667
+  Midtown: 1 of 4 = 0.2500
+  Riverside: 3 of 5 = 0.6000
+
+Leave-one-out encoding for the detailed rows:
+  Row 1 (Riverside, outcome 1): naive 0.6000, leave-one-out 0.5000, difference (naive minus leave-one-out) +0.1000
+  Row 3 (Riverside, outcome 0): naive 0.6000, leave-one-out 0.7500, difference (naive minus leave-one-out) -0.1500
+  Row 10 (Hillcrest, outcome 1): naive 0.6667, leave-one-out 0.5000, difference (naive minus leave-one-out) +0.1667
+
+Leave-one-out encoding for every row:
+  Row 1 Riverside outcome 1: leave-one-out 0.5000
+  Row 2 Riverside outcome 1: leave-one-out 0.5000
+  Row 3 Riverside outcome 0: leave-one-out 0.7500
+  Row 4 Riverside outcome 1: leave-one-out 0.5000
+  Row 5 Riverside outcome 0: leave-one-out 0.7500
+  Row 6 Midtown outcome 0: leave-one-out 0.3333
+  Row 7 Midtown outcome 0: leave-one-out 0.3333
+  Row 8 Midtown outcome 1: leave-one-out 0.0000
+  Row 9 Midtown outcome 0: leave-one-out 0.3333
+  Row 10 Hillcrest outcome 1: leave-one-out 0.5000
+  Row 11 Hillcrest outcome 1: leave-one-out 0.5000
+  Row 12 Hillcrest outcome 0: leave-one-out 1.0000
+
+Out-of-fold encoding (3 folds; a row is encoded only from rows in the other folds, same district):
+  Row 1 Riverside outcome 1 fold 1: out-of-fold 0.3333 (from 3 rows in other folds)
+  Row 2 Riverside outcome 1 fold 2: out-of-fold 0.6667 (from 3 rows in other folds)
+  Row 3 Riverside outcome 0 fold 3: out-of-fold 0.7500 (from 4 rows in other folds)
+  Row 4 Riverside outcome 1 fold 1: out-of-fold 0.3333 (from 3 rows in other folds)
+  Row 5 Riverside outcome 0 fold 2: out-of-fold 0.6667 (from 3 rows in other folds)
+  Row 6 Midtown outcome 0 fold 3: out-of-fold 0.5000 (from 2 rows in other folds)
+  Row 7 Midtown outcome 0 fold 1: out-of-fold 0.3333 (from 3 rows in other folds)
+  Row 8 Midtown outcome 1 fold 2: out-of-fold 0.0000 (from 3 rows in other folds)
+  Row 9 Midtown outcome 0 fold 3: out-of-fold 0.5000 (from 2 rows in other folds)
+  Row 10 Hillcrest outcome 1 fold 1: out-of-fold 0.5000 (from 2 rows in other folds)
+  Row 11 Hillcrest outcome 1 fold 2: out-of-fold 0.5000 (from 2 rows in other folds)
+  Row 12 Hillcrest outcome 0 fold 3: out-of-fold 1.0000 (from 2 rows in other folds)
+
+Out-of-fold encoding summary by district (mean of the row encodings):
+  Hillcrest: 0.6667 (naive was 0.6667)
+  Midtown: 0.3333 (naive was 0.2500)
+  Riverside: 0.5500 (naive was 0.6000)
